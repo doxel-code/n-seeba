@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>N’SEEBA INKLUZION | Inclusion durable & impact communautaire</title>
+  <meta name="description" content="N’SEEBA INKLUZION accompagne les communautés, les femmes, les jeunes et les acteurs locaux à travers l’inclusion financière, le développement communautaire, la formation et la transformation digitale." />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+
+  <!-- Vendor CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/glightbox/dist/css/glightbox.min.css" />
+
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            nseeba: {
+              red: '#B90010',
+              redDark: '#85000B',
+              redSoft: '#FFE9E7',
+              burgundy: '#3A0A0E',
+              ink: '#171313',
+              muted: '#6F5F5D',
+              line: '#E7D8D5',
+              cream: '#FFF8F7',
+              paper: '#F9FAFB',
+              gold: '#D89B3D'
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif']
+          },
+          borderRadius: {
+            card: '12px',
+            soft: '16px',
+            pill: '999px'
+          },
+          boxShadow: {
+            soft: '0 16px 38px rgba(23, 19, 19, 0.08)',
+            premium: '0 24px 62px rgba(23, 19, 19, 0.14)',
+            innerGlow: 'inset 0 1px 0 rgba(255,255,255,.18)'
+          },
+          backgroundImage: {
+            grain: "radial-gradient(circle at 1px 1px, rgba(185,0,16,.08) 1px, transparent 0)"
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    :root {
+      --red: #B90010;
+      --red-dark: #85000B;
+      --ink: #171313;
+      --line: #E7D8D5;
+    }
+
+    html, body {
+      overflow-x: hidden;
+    }
+
+    body {
+      font-family: Inter, system-ui, sans-serif;
+      background: #F9FAFB;
+      color: var(--ink);
+    }
+
+    .glass-nav {
+      background: rgba(255, 248, 247, 0.88);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+
+    .hero-pattern {
+      background-image:
+        radial-gradient(circle at 20% 15%, rgba(185,0,16,.20), transparent 30%),
+        radial-gradient(circle at 85% 20%, rgba(216,155,61,.10), transparent 28%),
+        linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px);
+      background-size: auto, auto, 44px 44px, 44px 44px;
+    }
+
+    .section-label {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: .55rem;
+      border-radius: 999px;
+      background: #FFE9E7;
+      color: #B90010;
+      padding: .52rem .85rem;
+      font-size: .68rem;
+      font-weight: 900;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      text-align: center;
+    }
+
+    .section-title {
+      margin-top: 1.2rem;
+      text-align: center;
+      font-weight: 500;
+      letter-spacing: -0.035em;
+      line-height: 1.14;
+      font-size: clamp(1.8rem, 4.5vw, 3rem);
+    }
+
+    .section-desc {
+      margin-top: 1rem;
+      text-align: center;
+      color: #6F5F5D;
+      line-height: 1.75;
+      font-size: .98rem;
+      max-width: 46rem;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .hero-title {
+      text-align: center;
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      line-height: 1.12;
+      font-size: clamp(2.15rem, 7.5vw, 4.2rem);
+    }
+
+    @media (min-width: 1024px) {
+      .hero-title {
+        text-align: left;
+      }
+    }
+
+    .icon-box {
+      width: 50px;
+      height: 50px;
+      display: grid;
+      place-items: center;
+      border-radius: 12px;
+      background: #fff;
+      color: var(--red);
+      border: 1px solid var(--line);
+      box-shadow: 0 10px 26px rgba(23,19,19,.06);
+      transition: .35s ease;
+    }
+
+    .premium-card {
+      border: 1px solid var(--line);
+      background: #fff;
+      border-radius: 12px;
+      transition: .35s ease;
+    }
+
+    .premium-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 24px 55px rgba(23,19,19,.12);
+      border-color: rgba(185,0,16,.28);
+    }
+
+    .premium-card:hover .icon-box {
+      background: var(--red);
+      color: #fff;
+      border-color: var(--red);
+      transform: rotate(-3deg) scale(1.04);
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .landscape-img {
+      aspect-ratio: 16 / 10;
+      width: 100%;
+      object-fit: cover;
+    }
+
+    .swiper-pagination-bullet {
+      background: rgba(185,0,16,.35);
+      opacity: 1;
+    }
+
+    .swiper-pagination-bullet-active {
+      background: var(--red);
+      width: 22px;
+      border-radius: 999px;
+    }
+
+    .gallery-item {
+      width: 100%;
+    }
+
+    @media (min-width: 768px) {
+      .gallery-item {
+        width: calc(50% - 12px);
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .gallery-item {
+        width: calc(33.333% - 16px);
+      }
+    }
+
+    .filter-btn.active {
+      background: var(--red);
+      color: #fff;
+      border-color: var(--red);
+    }
+
+    .partners-track {
+      display: flex;
+      width: max-content;
+      animation: marquee 28s linear infinite;
+    }
+
+    .partners-wrap:hover .partners-track {
+      animation-play-state: paused;
+    }
+
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    .partner-logo {
+      filter: grayscale(1);
+      opacity: .72;
+      transition: .35s ease;
+    }
+
+    .partner-card:hover .partner-logo {
+      filter: grayscale(0);
+      opacity: 1;
+      transform: scale(1.06);
+    }
+
+    .team-card:hover .team-socials {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .team-socials {
+      opacity: 0;
+      transform: translateY(10px);
+      transition: .35s ease;
+    }
+
+    @media (max-width: 767px) {
+      .mobile-padding {
+        padding-left: 1rem;
+        padding-right: 1rem;
+      }
+      .team-socials {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+
+<body class="selection:bg-nseeba-red selection:text-white">
+  <!-- Header -->
+  <header class="fixed inset-x-0 top-0 z-50 border-b border-nseeba-line/70 glass-nav">
+    <div class="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:h-20 sm:px-5 lg:px-10">
+      <a href="#accueil" class="flex min-w-0 items-center gap-3" aria-label="Accueil N’SEEBA INKLUZION">
+        <img src="images/logo.jpg" alt="Logo N’SEEBA INKLUZION" class="h-10 w-10 shrink-0 rounded-card bg-white object-contain shadow-sm sm:h-11 sm:w-11" />
+        
+      </a>
+
+      <nav class="hidden items-center gap-7 text-sm font-bold text-nseeba-muted lg:flex">
+        <a class="text-nseeba-red" href="#accueil">Accueil</a>
+        <a class="transition hover:text-nseeba-red" href="#apropos">À propos</a>
+        <a class="transition hover:text-nseeba-red" href="#actions">Actions</a>
+        <a class="transition hover:text-nseeba-red" href="#methodes">Méthode</a>
+        <a class="transition hover:text-nseeba-red" href="#galerie">Galerie</a>
+        <a class="transition hover:text-nseeba-red" href="#equipe">Équipe</a>
+        <a class="transition hover:text-nseeba-red" href="#partenaires">Partenaires</a>
+      </nav>
+
+      <div class="hidden items-center gap-3 lg:flex">
+        <a href="#contact" class="rounded-pill bg-nseeba-red px-6 py-3 text-sm font-black text-white shadow-soft transition hover:-translate-y-0.5 hover:bg-nseeba-redDark">Nous contacter</a>
+      </div>
+
+      <button id="menuBtn" class="grid h-10 w-10 place-items-center rounded-card border border-nseeba-line bg-white text-nseeba-ink lg:hidden" aria-label="Ouvrir le menu">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </div>
+
+    <div id="mobileMenu" class="hidden border-t border-nseeba-line bg-white px-4 py-5 lg:hidden">
+      <nav class="flex flex-col gap-3 text-sm font-bold text-nseeba-muted">
+        <a class="rounded-card px-3 py-2 hover:bg-nseeba-redSoft hover:text-nseeba-red" href="#accueil">Accueil</a>
+        <a class="rounded-card px-3 py-2 hover:bg-nseeba-redSoft hover:text-nseeba-red" href="#apropos">À propos</a>
+        <a class="rounded-card px-3 py-2 hover:bg-nseeba-redSoft hover:text-nseeba-red" href="#actions">Actions</a>
+        <a class="rounded-card px-3 py-2 hover:bg-nseeba-redSoft hover:text-nseeba-red" href="#methodes">Méthode</a>
+        <a class="rounded-card px-3 py-2 hover:bg-nseeba-redSoft hover:text-nseeba-red" href="#galerie">Galerie</a>
+        <a class="rounded-card px-3 py-2 hover:bg-nseeba-redSoft hover:text-nseeba-red" href="#equipe">Équipe</a>
+        <a class="rounded-card px-3 py-2 hover:bg-nseeba-redSoft hover:text-nseeba-red" href="#partenaires">Partenaires</a>
+        <a href="#contact" class="mt-2 rounded-card bg-nseeba-red px-5 py-3 text-center text-white">Nous contacter</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="accueil">
+    <!-- Hero -->
+    <section class="relative isolate overflow-hidden bg-nseeba-ink pt-16 text-white hero-pattern sm:pt-20">
+      <div class="absolute inset-0 -z-10">
+        <img src="images/hero.jpg" alt="Communautés accompagnées par N’SEEBA INKLUZION" class="h-full w-full object-cover opacity-35" />
+        <div class="absolute inset-0 bg-gradient-to-b from-nseeba-ink/80 via-nseeba-ink/88 to-nseeba-ink lg:bg-gradient-to-r lg:from-nseeba-ink lg:via-nseeba-ink/90 lg:to-nseeba-ink/35"></div>
+      </div>
+
+      <div class="mx-auto grid min-h-[720px] max-w-7xl items-center gap-10 px-4 py-14 text-center sm:px-5 sm:py-20 lg:grid-cols-[1.03fr_.97fr] lg:px-10 lg:text-left">
+        <div class="reveal mx-auto max-w-3xl lg:mx-0">
+          <div class="mb-5 inline-flex items-center justify-center gap-2 rounded-pill border border-white/15 bg-white/10 px-4 py-2 text-xs font-bold text-white/90 shadow-innerGlow backdrop-blur sm:text-sm">
+            <i class="fa-solid fa-shield-heart text-nseeba-gold"></i>
+            Inclusion durable, impact mesurable
+          </div>
+
+          <h1 class="hero-title">
+            Construire une inclusion durable.
+          </h1>
+
+          <p class="mx-auto mt-5 max-w-2xl text-base leading-8 text-white/78 sm:text-lg lg:mx-0">
+            N’SEEBA INKLUZION accompagne les femmes, les jeunes et les acteurs locaux à travers des programmes d’inclusion financière, de développement communautaire, de formation et de transformation digitale.
+          </p>
+
+          <div class="mt-8 flex flex-col justify-center gap-3 sm:flex-row lg:justify-start">
+            <a href="#actions" class="inline-flex items-center justify-center gap-2 rounded-pill bg-nseeba-red px-6 py-3.5 text-sm font-black text-white shadow-soft transition hover:-translate-y-0.5 hover:bg-nseeba-redDark sm:px-7 sm:py-4">
+              Découvrir nos actions
+              <i class="fa-solid fa-arrow-right text-xs"></i>
+            </a>
+            <a href="#contact" class="inline-flex items-center justify-center gap-2 rounded-pill border border-white/25 bg-white/10 px-6 py-3.5 text-sm font-black text-white backdrop-blur transition hover:bg-white hover:text-nseeba-ink sm:px-7 sm:py-4">
+              Collaborer avec nous
+            </a>
+          </div>
+        </div>
+
+        <div class="reveal relative mx-auto w-full max-w-xl lg:block">
+          <div class="absolute -left-8 top-10 h-24 w-24 rounded-full bg-nseeba-red/35 blur-3xl"></div>
+          <div class="absolute -right-8 bottom-10 h-28 w-28 rounded-full bg-nseeba-gold/25 blur-3xl"></div>
+
+          <div class="relative rounded-soft border border-white/12 bg-white/10 p-3 shadow-premium backdrop-blur-xl sm:p-4">
+            <img src="images/hero.jpg" alt="Atelier communautaire N’SEEBA INKLUZION" class="landscape-img rounded-card" />
+
+            <div class="mt-3 grid grid-cols-3 gap-2 text-center sm:mt-4 sm:gap-3">
+              <div class="rounded-card bg-white/10 p-3 shadow-innerGlow sm:p-4">
+                <p class="counter text-sm font-black sm:text-2xl" data-target="50">0</p>
+                <p class="mt-1 text-[11px] font-semibold text-white/65 sm:text-xs">Projets</p>
+              </div>
+              <div class="rounded-card bg-white/10 p-3 shadow-innerGlow sm:p-4">
+                <p class="counter text-sm font-black sm:text-2xl" data-target="25000">0</p>
+                <p class="mt-1 text-[11px] font-semibold text-white/65 sm:text-xs">Personnes</p>
+              </div>
+              <div class="rounded-card bg-white/10 p-3 shadow-innerGlow sm:p-4">
+                <p class="counter text-sm font-black sm:text-2xl" data-target="4">0</p>
+                <p class="mt-1 text-[11px] font-semibold text-white/65 sm:text-xs">Provinces</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stats -->
+    <section id="stats" class="relative z-10 -mt-8 px-4 sm:-mt-10 sm:px-5 lg:px-10">
+      <div class="mx-auto grid max-w-7xl gap-3 rounded-soft border border-nseeba-line bg-white p-3 shadow-premium sm:gap-4 sm:p-4 md:grid-cols-4">
+        <div class="premium-card p-5 text-center sm:p-6">
+          <div class="icon-box mx-auto"><i class="fa-solid fa-list-check"></i></div>
+          <p class="mt-4 text-3xl font-black sm:text-4xl"><span class="counter" data-target="50">0</span>+</p>
+          <p class="mt-1 text-sm font-bold text-nseeba-muted">Projets réalisés</p>
+        </div>
+        <div class="premium-card p-5 text-center sm:p-6">
+          <div class="icon-box mx-auto"><i class="fa-solid fa-people-group"></i></div>
+          <p class="mt-4 text-3xl font-black sm:text-4xl"><span class="counter" data-target="25000">0</span>+</p>
+          <p class="mt-1 text-sm font-bold text-nseeba-muted">Populations touchées</p>
+        </div>
+        <div class="premium-card p-5 text-center sm:p-6">
+          <div class="icon-box mx-auto"><i class="fa-solid fa-handshake-angle"></i></div>
+          <p class="mt-4 text-3xl font-black sm:text-4xl"><span class="counter" data-target="15">0</span>+</p>
+          <p class="mt-1 text-sm font-bold text-nseeba-muted">Partenaires actifs</p>
+        </div>
+        <div class="premium-card p-5 text-center sm:p-6">
+          <div class="icon-box mx-auto"><i class="fa-solid fa-map-location-dot"></i></div>
+          <p class="mt-4 text-3xl font-black sm:text-4xl"><span class="counter" data-target="4">0</span></p>
+          <p class="mt-1 text-sm font-bold text-nseeba-muted">Provinces couvertes</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="apropos" class="py-20 sm:py-24 lg:py-28">
+      <div class="mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-5 lg:grid-cols-2 lg:px-10">
+        <div class="reveal text-center">
+          <span class="section-label"><i class="fa-solid fa-circle-info"></i> À propos</span>
+          <h2 class="section-title">Transformer l’impact local en trajectoire durable.</h2>
+          <p class="section-desc">
+            Notre mission est de catalyser le développement économique à la base. Nous croyons qu’une communauté devient plus forte lorsqu’elle accède aux ressources, aux compétences, aux outils numériques et aux opportunités capables de changer son quotidien.
+          </p>
+          <p class="section-desc mt-3">
+            Avec les institutions partenaires, les leaders communautaires et les bénéficiaires, nous construisons des programmes utiles, mesurables et orientés autonomie. Moins d’assistance ponctuelle, plus de capacité à avancer debout.
+          </p>
+
+          <div class="mt-8 grid gap-4 sm:grid-cols-2">
+            <div class="premium-card p-5 text-center sm:p-6">
+              <div class="icon-box mx-auto"><i class="fa-solid fa-bullseye"></i></div>
+              <h3 class="mt-4 text-lg font-black">Notre mission</h3>
+              <p class="mt-2 text-sm leading-7 text-nseeba-muted">Favoriser l’accès aux solutions d’inclusion sociale, économique et financière.</p>
+            </div>
+            <div class="premium-card p-5 text-center sm:p-6">
+              <div class="icon-box mx-auto"><i class="fa-solid fa-eye"></i></div>
+              <h3 class="mt-4 text-lg font-black">Notre vision</h3>
+              <p class="mt-2 text-sm leading-7 text-nseeba-muted">Des communautés autonomes, connectées et capables de porter leur développement.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="reveal relative mx-auto w-full max-w-xl">
+          <div class="absolute -inset-3 rounded-soft bg-nseeba-redSoft rotate-1 sm:-inset-4"></div>
+          <img src="images/hero-card.jpg" alt="Session de formation N’SEEBA INKLUZION" class="landscape-img relative rounded-card shadow-premium" />
+          <div class="relative mx-auto -mt-8 max-w-sm rounded-card bg-white p-5 text-center shadow-premium sm:absolute sm:-bottom-7 sm:left-6 sm:mx-0 sm:mt-0 sm:text-left">
+            <p class="text-sm font-black text-nseeba-red">Approche terrain</p>
+            <p class="mt-2 text-sm leading-6 text-nseeba-muted">Des programmes conçus avec les communautés, pas seulement pour elles.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Actions -->
+    <section id="actions" class="bg-white py-20 sm:py-24 lg:py-28">
+      <div class="mx-auto max-w-7xl px-4 sm:px-5 lg:px-10">
+        <div class="reveal mx-auto mb-12 max-w-3xl text-center">
+          <span class="section-label"><i class="fa-solid fa-layer-group"></i> Domaines d’intervention</span>
+          <h2 class="section-title">Une approche complète pour un impact qui ne s’évapore pas.</h2>
+          <p class="section-desc">Les actions de N’SEEBA INKLUZION croisent terrain, formation, technologie et partenariats. C’est là que l’impact quitte le discours et met ses bottes.</p>
+        </div>
+
+        <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
+          <article class="reveal premium-card p-6 text-center">
+            <div class="icon-box mx-auto"><i class="fa-solid fa-building-columns"></i></div>
+            <h3 class="mt-5 text-lg font-black">Inclusion financière</h3>
+            <p class="mt-3 text-sm leading-7 text-nseeba-muted">Accès à l’éducation financière, à l’épargne, au micro-crédit et aux services financiers adaptés aux populations peu ou non bancarisées.</p>
+          </article>
+
+          <article class="reveal premium-card p-6 text-center">
+            <div class="icon-box mx-auto"><i class="fa-solid fa-people-roof"></i></div>
+            <h3 class="mt-5 text-lg font-black">Développement communautaire</h3>
+            <p class="mt-3 text-sm leading-7 text-nseeba-muted">Initiatives locales, cohésion sociale, mobilisation citoyenne et accompagnement des projets portés par les communautés.</p>
+          </article>
+
+          <article class="reveal premium-card p-6 text-center">
+            <div class="icon-box mx-auto"><i class="fa-solid fa-graduation-cap"></i></div>
+            <h3 class="mt-5 text-lg font-black">Renforcement des capacités</h3>
+            <p class="mt-3 text-sm leading-7 text-nseeba-muted">Formations pratiques pour les femmes, les jeunes, les entrepreneurs et les acteurs communautaires.</p>
+          </article>
+
+          <article class="reveal premium-card p-6 text-center">
+            <div class="icon-box mx-auto"><i class="fa-solid fa-laptop-code"></i></div>
+            <h3 class="mt-5 text-lg font-black">Innovation digitale</h3>
+            <p class="mt-3 text-sm leading-7 text-nseeba-muted">Outils numériques, collecte de données, tableaux de suivi et solutions digitales pour accélérer l’inclusion.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Methods slider -->
+    <section id="methodes" class="relative overflow-hidden py-20 sm:py-24 lg:py-28">
+      <div class="absolute inset-0 -z-10 bg-nseeba-redSoft/35"></div>
+      <div class="absolute inset-0 -z-10 bg-grain bg-[length:22px_22px] opacity-60"></div>
+
+      <div class="mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-5 lg:grid-cols-[.9fr_1.1fr] lg:px-10">
+        <div class="reveal text-center">
+          <span class="section-label"><i class="fa-solid fa-route"></i> Méthode d’impact</span>
+          <h2 class="section-title">Comprendre, construire, déployer, mesurer.</h2>
+          <p class="section-desc">
+            Une belle action sans méthode finit en souvenir. Notre approche donne à chaque intervention une direction claire, des indicateurs lisibles et une capacité d’amélioration continue.
+          </p>
+          <div class="mx-auto mt-7 max-w-xl rounded-card border border-nseeba-line bg-white p-5 text-center shadow-soft sm:p-6">
+            <p class="text-xs font-black uppercase tracking-[.18em] text-nseeba-red">Promesse opérationnelle</p>
+            <p class="mt-3 text-sm leading-7 text-nseeba-muted">Chaque programme doit répondre à trois questions : qui est touché, qu’est-ce qui change, et comment le prouver ?</p>
+          </div>
+        </div>
+
+        <div class="reveal overflow-hidden rounded-soft bg-white p-3 shadow-premium sm:p-4">
+          <div class="swiper impactSwiper">
+            <div class="swiper-wrapper">
+              <div class="swiper-slide">
+                <article class="min-h-[330px] rounded-card bg-nseeba-ink p-6 text-center text-white sm:min-h-[350px] sm:p-8">
+                  <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-card bg-white/10 text-xl text-nseeba-gold sm:h-16 sm:w-16 sm:text-2xl"><i class="fa-solid fa-magnifying-glass-chart"></i></div>
+                  <p class="mt-6 text-xs font-black uppercase tracking-[.2em] text-white/50">Étape 01</p>
+                  <h3 class="mt-3 text-2xl font-black sm:text-3xl">Diagnostic terrain</h3>
+                  <p class="mx-auto mt-4 max-w-md leading-8 text-white/72">Identifier les besoins réels, les freins locaux et les opportunités déjà présentes dans la communauté.</p>
+                </article>
+              </div>
+              <div class="swiper-slide">
+                <article class="min-h-[330px] rounded-card bg-nseeba-red p-6 text-center text-white sm:min-h-[350px] sm:p-8">
+                  <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-card bg-white/15 text-xl text-white sm:h-16 sm:w-16 sm:text-2xl"><i class="fa-solid fa-pen-ruler"></i></div>
+                  <p class="mt-6 text-xs font-black uppercase tracking-[.2em] text-white/55">Étape 02</p>
+                  <h3 class="mt-3 text-2xl font-black sm:text-3xl">Conception ciblée</h3>
+                  <p class="mx-auto mt-4 max-w-md leading-8 text-white/78">Créer des actions adaptées au public, au contexte, aux ressources disponibles et aux objectifs du partenaire.</p>
+                </article>
+              </div>
+              <div class="swiper-slide">
+                <article class="min-h-[330px] rounded-card bg-white p-6 text-center text-nseeba-ink ring-1 ring-nseeba-line sm:min-h-[350px] sm:p-8">
+                  <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-card bg-nseeba-redSoft text-xl text-nseeba-red sm:h-16 sm:w-16 sm:text-2xl"><i class="fa-solid fa-hands-holding-circle"></i></div>
+                  <p class="mt-6 text-xs font-black uppercase tracking-[.2em] text-nseeba-red">Étape 03</p>
+                  <h3 class="mt-3 text-2xl font-black sm:text-3xl">Déploiement terrain</h3>
+                  <p class="mx-auto mt-4 max-w-md leading-8 text-nseeba-muted">Mobiliser les équipes, les relais locaux et les bénéficiaires pour transformer la stratégie en action visible.</p>
+                </article>
+              </div>
+              <div class="swiper-slide">
+                <article class="min-h-[330px] rounded-card bg-nseeba-burgundy p-6 text-center text-white sm:min-h-[350px] sm:p-8">
+                  <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-card bg-white/10 text-xl text-nseeba-gold sm:h-16 sm:w-16 sm:text-2xl"><i class="fa-solid fa-chart-line"></i></div>
+                  <p class="mt-6 text-xs font-black uppercase tracking-[.2em] text-white/50">Étape 04</p>
+                  <h3 class="mt-3 text-2xl font-black sm:text-3xl">Suivi & mesure</h3>
+                  <p class="mx-auto mt-4 max-w-md leading-8 text-white/72">Mesurer les activités réalisées, les bénéficiaires touchés, les résultats observés et les axes d’amélioration.</p>
+                </article>
+              </div>
+            </div>
+            <div class="mt-6 flex items-center justify-between gap-4">
+              <div class="impact-pagination !static text-left"></div>
+              <div class="flex gap-2">
+                <button class="impact-prev grid h-10 w-10 place-items-center rounded-card border border-nseeba-line bg-white text-nseeba-red transition hover:bg-nseeba-red hover:text-white"><i class="fa-solid fa-arrow-left"></i></button>
+                <button class="impact-next grid h-10 w-10 place-items-center rounded-card border border-nseeba-line bg-white text-nseeba-red transition hover:bg-nseeba-red hover:text-white"><i class="fa-solid fa-arrow-right"></i></button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gallery Isotope -->
+    <section id="galerie" class="bg-white py-20 sm:py-24 lg:py-28">
+      <div class="mx-auto max-w-7xl px-4 sm:px-5 lg:px-10">
+        <div class="reveal mx-auto mb-10 max-w-3xl text-center">
+          <span class="section-label"><i class="fa-solid fa-images"></i> Actions en images</span>
+          <h2 class="section-title">Le terrain parle mieux quand il a des visages.</h2>
+          <p class="section-desc">Filtre les initiatives par catégorie et montre au visiteur une organisation active, organisée et proche du terrain.</p>
+        </div>
+
+        <div class="reveal mb-8 flex flex-wrap justify-center gap-2 sm:gap-3">
+          <button class="filter-btn active rounded-pill border border-nseeba-line bg-white px-4 py-2.5 text-xs font-black transition hover:border-nseeba-red sm:px-5 sm:py-3 sm:text-sm" data-filter="*">Tout</button>
+          <button class="filter-btn rounded-pill border border-nseeba-line bg-white px-4 py-2.5 text-xs font-black transition hover:border-nseeba-red sm:px-5 sm:py-3 sm:text-sm" data-filter=".formation">Formation</button>
+          <button class="filter-btn rounded-pill border border-nseeba-line bg-white px-4 py-2.5 text-xs font-black transition hover:border-nseeba-red sm:px-5 sm:py-3 sm:text-sm" data-filter=".inclusion">Inclusion</button>
+          <button class="filter-btn rounded-pill border border-nseeba-line bg-white px-4 py-2.5 text-xs font-black transition hover:border-nseeba-red sm:px-5 sm:py-3 sm:text-sm" data-filter=".communaute">Communauté</button>
+          <button class="filter-btn rounded-pill border border-nseeba-line bg-white px-4 py-2.5 text-xs font-black transition hover:border-nseeba-red sm:px-5 sm:py-3 sm:text-sm" data-filter=".digital">Digital</button>
+        </div>
+
+        <div class="gallery-grid reveal -m-2 sm:-m-3">
+          <article class="gallery-item inclusion p-2 sm:p-3">
+            <a href="images/galerie-1.jpg" class="glightbox group relative block overflow-hidden rounded-card shadow-soft" data-gallery="actions" data-title="Autonomisation financière">
+              <img src="images/galerie-1.jpg" alt="Autonomisation financière" class="landscape-img transition duration-700 group-hover:scale-105" />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-transparent"></div>
+              <div class="absolute bottom-0 p-5 text-center text-white w-full">
+                <p class="text-[10px] font-black uppercase tracking-[.18em] text-white/60">Inclusion</p>
+                <h3 class="mt-2 text-lg font-black">Autonomisation financière</h3>
+              </div>
+            </a>
+          </article>
+
+          <article class="gallery-item formation p-2 sm:p-3">
+            <a href="images/galerie-2.jpg" class="glightbox group relative block overflow-hidden rounded-card shadow-soft" data-gallery="actions" data-title="Formation pratique">
+              <img src="images/galerie-2.jpg" alt="Formation pratique" class="landscape-img transition duration-700 group-hover:scale-105" />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent"></div>
+              <h3 class="absolute bottom-0 w-full p-5 text-center text-lg font-black text-white">Formation pratique</h3>
+            </a>
+          </article>
+
+          <article class="gallery-item communaute p-2 sm:p-3">
+            <a href="images/galerie-3.jpg" class="glightbox group relative block overflow-hidden rounded-card shadow-soft" data-gallery="actions" data-title="Dialogue communautaire">
+              <img src="images/galerie-3.jpg" alt="Dialogue communautaire" class="landscape-img transition duration-700 group-hover:scale-105" />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent"></div>
+              <h3 class="absolute bottom-0 w-full p-5 text-center text-lg font-black text-white">Dialogue communautaire</h3>
+            </a>
+          </article>
+
+          <article class="gallery-item digital p-2 sm:p-3">
+            <a href="images/galerie-4.jpg" class="glightbox group relative block overflow-hidden rounded-card shadow-soft" data-gallery="actions" data-title="Inclusion numérique">
+              <img src="images/galerie-4.jpg" alt="Inclusion numérique" class="landscape-img transition duration-700 group-hover:scale-105" />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent"></div>
+              <h3 class="absolute bottom-0 w-full p-5 text-center text-lg font-black text-white">Inclusion numérique</h3>
+            </a>
+          </article>
+
+          <article class="gallery-item formation p-2 sm:p-3">
+            <a href="images/galerie-5.jpg" class="glightbox group relative block overflow-hidden rounded-card shadow-soft" data-gallery="actions" data-title="Atelier d’éducation financière">
+              <img src="images/galerie-5.jpg" alt="Atelier d’éducation financière" class="landscape-img transition duration-700 group-hover:scale-105" />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent"></div>
+              <h3 class="absolute bottom-0 w-full p-5 text-center text-lg font-black text-white">Éducation financière</h3>
+            </a>
+          </article>
+
+          <article class="gallery-item communaute inclusion p-2 sm:p-3">
+            <a href="images/galerie-6.jpg" class="glightbox group relative block overflow-hidden rounded-card shadow-soft" data-gallery="actions" data-title="Mobilisation locale">
+              <img src="images/galerie-6.jpg" alt="Mobilisation locale" class="landscape-img transition duration-700 group-hover:scale-105" />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent"></div>
+              <h3 class="absolute bottom-0 w-full p-5 text-center text-lg font-black text-white">Mobilisation locale</h3>
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Team -->
+    <section id="equipe" class="py-20 sm:py-24 lg:py-28">
+      <div class="mx-auto max-w-7xl px-4 sm:px-5 lg:px-10">
+        <div class="reveal mx-auto mb-12 max-w-3xl text-center">
+          <span class="section-label"><i class="fa-solid fa-users-line"></i> Notre équipe</span>
+          <h2 class="section-title">Des profils engagés, une même boussole : l’impact.</h2>
+          <p class="section-desc">Derrière chaque programme, il y a des personnes qui conçoivent, coordonnent, écoutent, mesurent et accompagnent.</p>
+        </div>
+
+        <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
+          <article class="team-card reveal premium-card overflow-hidden">
+            <div class="relative overflow-hidden">
+              <img src="images/equipe/team-1.jpg" alt="Directeur Général" class="landscape-img transition duration-700 hover:scale-105" />
+              <div class="team-socials absolute bottom-3 left-3 right-3 flex justify-center gap-2">
+                <a href="#" class="grid h-9 w-9 place-items-center rounded-card bg-white text-nseeba-red shadow-soft"><i class="fa-brands fa-linkedin-in"></i></a>
+                <a href="#" class="grid h-9 w-9 place-items-center rounded-card bg-white text-nseeba-red shadow-soft"><i class="fa-solid fa-envelope"></i></a>
+              </div>
+            </div>
+            <div class="p-5 text-center">
+              <h3 class="text-lg font-black">Nom Prénom</h3>
+              <p class="mt-1 text-sm font-bold text-nseeba-red">Directeur Général</p>
+            </div>
+          </article>
+
+          <article class="team-card reveal premium-card overflow-hidden">
+            <div class="relative overflow-hidden">
+              <img src="images/equipe/team-2.jpg" alt="Responsable Programmes" class="landscape-img transition duration-700 hover:scale-105" />
+              <div class="team-socials absolute bottom-3 left-3 right-3 flex justify-center gap-2">
+                <a href="#" class="grid h-9 w-9 place-items-center rounded-card bg-white text-nseeba-red shadow-soft"><i class="fa-brands fa-linkedin-in"></i></a>
+                <a href="#" class="grid h-9 w-9 place-items-center rounded-card bg-white text-nseeba-red shadow-soft"><i class="fa-solid fa-envelope"></i></a>
+              </div>
+            </div>
+            <div class="p-5 text-center">
+              <h3 class="text-lg font-black">Nom Prénom</h3>
+              <p class="mt-1 text-sm font-bold text-nseeba-red">Responsable Programmes</p>
+            </div>
+          </article>
+
+          <article class="team-card reveal premium-card overflow-hidden">
+            <div class="relative overflow-hidden">
+              <img src="images/equipe/team-3.jpg" alt="Chargé de Partenariats" class="landscape-img transition duration-700 hover:scale-105" />
+              <div class="team-socials absolute bottom-3 left-3 right-3 flex justify-center gap-2">
+                <a href="#" class="grid h-9 w-9 place-items-center rounded-card bg-white text-nseeba-red shadow-soft"><i class="fa-brands fa-linkedin-in"></i></a>
+                <a href="#" class="grid h-9 w-9 place-items-center rounded-card bg-white text-nseeba-red shadow-soft"><i class="fa-solid fa-envelope"></i></a>
+              </div>
+            </div>
+            <div class="p-5 text-center">
+              <h3 class="text-lg font-black">Nom Prénom</h3>
+              <p class="mt-1 text-sm font-bold text-nseeba-red">Chargé de Partenariats</p>
+            </div>
+          </article>
+
+          <article class="team-card reveal premium-card overflow-hidden">
+            <div class="relative overflow-hidden">
+              <img src="images/equipe/team-4.jpg" alt="Responsable Communication" class="landscape-img transition duration-700 hover:scale-105" />
+              <div class="team-socials absolute bottom-3 left-3 right-3 flex justify-center gap-2">
+                <a href="#" class="grid h-9 w-9 place-items-center rounded-card bg-white text-nseeba-red shadow-soft"><i class="fa-brands fa-linkedin-in"></i></a>
+                <a href="#" class="grid h-9 w-9 place-items-center rounded-card bg-white text-nseeba-red shadow-soft"><i class="fa-solid fa-envelope"></i></a>
+              </div>
+            </div>
+            <div class="p-5 text-center">
+              <h3 class="text-lg font-black">Nom Prénom</h3>
+              <p class="mt-1 text-sm font-bold text-nseeba-red">Communication</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Partners marquee -->
+    <section id="partenaires" class="overflow-hidden bg-white py-16 sm:py-20">
+      <div class="mx-auto max-w-7xl px-4 text-center sm:px-5 lg:px-10">
+        <div class="reveal mx-auto max-w-3xl">
+          <span class="section-label"><i class="fa-solid fa-handshake"></i> Nos partenaires</span>
+          <h2 class="section-title">Ils renforcent notre capacité d’action.</h2>
+          <p class="section-desc">Organisations, institutions et entreprises engagées pour une inclusion durable et mesurable.</p>
+        </div>
+      </div>
+
+      <div class="partners-wrap reveal relative mt-10 border-y border-nseeba-line bg-nseeba-paper py-6">
+        <div class="pointer-events-none absolute inset-y-0 left-0 z-10 w-16 bg-gradient-to-r from-nseeba-paper to-transparent sm:w-32"></div>
+        <div class="pointer-events-none absolute inset-y-0 right-0 z-10 w-16 bg-gradient-to-l from-nseeba-paper to-transparent sm:w-32"></div>
+
+        <div class="partners-track gap-4 px-4 sm:gap-5 sm:px-5">
+            <div class="flex gap-4 sm:gap-5">
+                <div class="partner-card grid h-20 w-36 shrink-0 place-items-center rounded-card border border-nseeba-line bg-white p-4 shadow-sm transition hover:-translate-y-1 hover:shadow-soft sm:h-24 sm:w-44 sm:p-5"><img src="images/partenaires/logo-1.jpg" alt="Partenaire 1" class="partner-logo max-h-10 max-w-full object-contain sm:max-h-12" /></div>
+                <div class="partner-card grid h-20 w-36 shrink-0 place-items-center rounded-card border border-nseeba-line bg-white p-4 shadow-sm transition hover:-translate-y-1 hover:shadow-soft sm:h-24 sm:w-44 sm:p-5"><img src="images/partenaires/logo-2.jpg" alt="Partenaire 2" class="partner-logo max-h-10 max-w-full object-contain sm:max-h-12" /></div>
+                <div class="partner-card grid h-20 w-36 shrink-0 place-items-center rounded-card border border-nseeba-line bg-white p-4 shadow-sm transition hover:-translate-y-1 hover:shadow-soft sm:h-24 sm:w-44 sm:p-5"><img src="images/partenaires/logo-3.jpg" alt="Partenaire 3" class="partner-logo max-h-10 max-w-full object-contain sm:max-h-12" /></div>
+            </div>
+            <div class="flex gap-4 sm:gap-5" aria-hidden="true">
+                <div class="partner-card grid h-20 w-36 shrink-0 place-items-center rounded-card border border-nseeba-line bg-white p-4 shadow-sm transition hover:-translate-y-1 hover:shadow-soft sm:h-24 sm:w-44 sm:p-5"><img src="images/partenaires/logo-1.jpg" alt="" class="partner-logo max-h-10 max-w-full object-contain sm:max-h-12" /></div>
+                <div class="partner-card grid h-20 w-36 shrink-0 place-items-center rounded-card border border-nseeba-line bg-white p-4 shadow-sm transition hover:-translate-y-1 hover:shadow-soft sm:h-24 sm:w-44 sm:p-5"><img src="images/partenaires/logo-2.jpg" alt="" class="partner-logo max-h-10 max-w-full object-contain sm:max-h-12" /></div>
+                <div class="partner-card grid h-20 w-36 shrink-0 place-items-center rounded-card border border-nseeba-line bg-white p-4 shadow-sm transition hover:-translate-y-1 hover:shadow-soft sm:h-24 sm:w-44 sm:p-5"><img src="images/partenaires/logo-3.jpg" alt="" class="partner-logo max-h-10 max-w-full object-contain sm:max-h-12" /></div>
+            </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- News -->
+    <section id="actualites" class="py-20 sm:py-24 lg:py-28">
+      <div class="mx-auto max-w-7xl px-4 sm:px-5 lg:px-10">
+        <div class="reveal mx-auto mb-10 max-w-3xl text-center">
+          <span class="section-label"><i class="fa-solid fa-newspaper"></i> Actualités</span>
+          <h2 class="section-title">Dernières nouvelles & initiatives</h2>
+          <p class="section-desc">Une fenêtre sur les activités, les rencontres et les programmes portés par N’SEEBA INKLUZION.</p>
+        </div>
+
+        <div class="grid gap-4 md:grid-cols-3 lg:gap-6">
+          <article class="reveal premium-card overflow-hidden text-center">
+            <img src="images/news-1.jpg" alt="Atelier d’éducation financière" class="landscape-img" />
+            <div class="p-5 sm:p-6">
+              <p class="text-xs font-black uppercase tracking-[0.2em] text-nseeba-red">Formation</p>
+              <h3 class="mt-3 text-lg font-black">Atelier d’éducation financière pour jeunes entrepreneurs</h3>
+              <p class="mt-3 text-sm leading-7 text-nseeba-muted">Un programme pratique pour mieux gérer, épargner et structurer les activités économiques locales.</p>
+            </div>
+          </article>
+          <article class="reveal premium-card overflow-hidden text-center">
+            <img src="images/news-2.jpg" alt="Rencontre communautaire" class="landscape-img" />
+            <div class="p-5 sm:p-6">
+              <p class="text-xs font-black uppercase tracking-[0.2em] text-nseeba-red">Communauté</p>
+              <h3 class="mt-3 text-lg font-black">Dialogue local autour de l’inclusion sociale</h3>
+              <p class="mt-3 text-sm leading-7 text-nseeba-muted">Des échanges avec les acteurs de terrain pour mieux comprendre les priorités communautaires.</p>
+            </div>
+          </article>
+          <article class="reveal premium-card overflow-hidden text-center">
+            <img src="images/news-3.jpg" alt="Partenariat institutionnel" class="landscape-img" />
+            <div class="p-5 sm:p-6">
+              <p class="text-xs font-black uppercase tracking-[0.2em] text-nseeba-red">Partenariat</p>
+              <h3 class="mt-3 text-lg font-black">Renforcement des collaborations institutionnelles</h3>
+              <p class="mt-3 text-sm leading-7 text-nseeba-muted">Mobiliser plus d’acteurs pour amplifier les programmes et atteindre davantage de bénéficiaires.</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="mt-9 text-center">
+          <a href="#" class="inline-flex items-center justify-center gap-2 rounded-pill border border-nseeba-line bg-white px-6 py-3 text-sm font-black text-nseeba-red shadow-sm transition hover:border-nseeba-red hover:bg-nseeba-red hover:text-white">Voir toutes les actualités <i class="fa-solid fa-arrow-right text-xs"></i></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quote / CTA -->
+    <section class="relative overflow-hidden bg-nseeba-ink py-20 text-white sm:py-24">
+      <div class="absolute inset-0 opacity-30">
+        <img src="images/cta.jpg" alt="Communautés inclusives" class="h-full w-full object-cover" />
+      </div>
+      <div class="absolute inset-0 bg-nseeba-ink/88"></div>
+      <div class="relative mx-auto max-w-5xl px-4 text-center sm:px-5 lg:px-10">
+        <i class="fa-solid fa-quote-left text-4xl text-white/25 sm:text-5xl"></i>
+        <p class="mt-6 text-2xl font-black leading-tight tracking-tight sm:text-3xl lg:text-4xl">
+          L’inclusion n’est pas uniquement une question d’accès. C’est la possibilité donnée à chacun de participer pleinement au développement de sa communauté.
+        </p>
+        <div class="mt-8 flex items-center justify-center gap-4 text-[10px] font-black uppercase tracking-[0.22em] text-white/55 sm:text-xs">
+          <span class="h-px w-8 bg-white/25 sm:w-12"></span>
+          Vision N’SEEBA
+          <span class="h-px w-8 bg-white/25 sm:w-12"></span>
+        </div>
+        <a href="#contact" class="mt-9 inline-flex rounded-pill bg-nseeba-red px-7 py-3.5 text-sm font-black text-white shadow-soft transition hover:-translate-y-0.5 hover:bg-white hover:text-nseeba-ink sm:px-8 sm:py-4">Devenir partenaire</a>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="py-20 sm:py-24 lg:py-28">
+      <div class="mx-auto grid max-w-7xl gap-6 px-4 sm:px-5 lg:grid-cols-[0.9fr_1.1fr] lg:px-10">
+        <div class="reveal rounded-soft bg-nseeba-red p-6 text-center text-white shadow-premium sm:p-8 lg:p-10">
+          <p class="text-xs font-black uppercase tracking-[0.22em] text-white/70 sm:text-sm">Contact</p>
+          <h2 class="mt-5 text-3xl font-black tracking-tight sm:text-4xl">Construisons une action ensemble.</h2>
+          <p class="mx-auto mt-5 max-w-xl leading-8 text-white/78">Vous souhaitez soutenir une initiative, proposer un partenariat ou échanger avec notre équipe ? Écrivez-nous, le pont commence par un message.</p>
+          <div class="mx-auto mt-8 max-w-md space-y-4 text-sm font-bold text-white/90">
+            <p class="flex items-start justify-center gap-3"><i class="fa-solid fa-location-dot mt-1 w-5"></i> <span>Kinshasa, République Démocratique du Congo</span></p>
+            <p class="flex items-center justify-center gap-3"><i class="fa-solid fa-envelope w-5"></i> contact@nseeba-inkluzion.org</p>
+            <p class="flex items-center justify-center gap-3"><i class="fa-solid fa-phone w-5"></i> +243 00 000 0000</p>
+          </div>
+        </div>
+
+        <form class="reveal rounded-soft border border-nseeba-line bg-white p-6 shadow-premium sm:p-8 lg:p-10">
+          <div class="grid gap-4 md:grid-cols-2">
+            <label class="block">
+              <span class="text-sm font-black">Nom complet</span>
+              <input type="text" class="mt-2 w-full rounded-card border border-nseeba-line px-4 py-3 outline-none transition focus:border-nseeba-red" placeholder="Votre nom" />
+            </label>
+            <label class="block">
+              <span class="text-sm font-black">Email</span>
+              <input type="email" class="mt-2 w-full rounded-card border border-nseeba-line px-4 py-3 outline-none transition focus:border-nseeba-red" placeholder="vous@email.com" />
+            </label>
+          </div>
+          <label class="mt-4 block">
+            <span class="text-sm font-black">Objet</span>
+            <input type="text" class="mt-2 w-full rounded-card border border-nseeba-line px-4 py-3 outline-none transition focus:border-nseeba-red" placeholder="Partenariat, projet, information..." />
+          </label>
+          <label class="mt-4 block">
+            <span class="text-sm font-black">Message</span>
+            <textarea rows="5" class="mt-2 w-full rounded-card border border-nseeba-line px-4 py-3 outline-none transition focus:border-nseeba-red" placeholder="Votre message"></textarea>
+          </label>
+          <button type="button" class="mt-5 w-full rounded-pill bg-nseeba-red px-7 py-3.5 text-sm font-black text-white transition hover:bg-nseeba-redDark sm:w-auto sm:py-4">Envoyer le message</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-nseeba-line bg-white">
+    <div class="mx-auto grid max-w-7xl gap-9 px-4 py-12 text-center sm:px-5 md:grid-cols-4 md:text-left lg:px-10">
+      <div class="md:col-span-2">
+        <div class="flex items-center justify-center gap-3 md:justify-start">
+          <img src="images/logo.jpg" alt="Logo N’SEEBA INKLUZION" class="h-10 w-10 rounded-card object-contain" />
+          <p class="font-black text-nseeba-red">N’SEEBA INKLUZION</p>
+        </div>
+        <p class="mx-auto mt-5 max-w-md text-sm leading-7 text-nseeba-muted md:mx-0">Construire une inclusion durable pour les communautés de demain en République Démocratique du Congo.</p>
+        <div class="mt-6 flex justify-center gap-3 md:justify-start">
+          <a href="#" class="grid h-10 w-10 place-items-center rounded-card bg-nseeba-redSoft text-nseeba-red transition hover:bg-nseeba-red hover:text-white"><i class="fa-brands fa-linkedin-in"></i></a>
+          <a href="#" class="grid h-10 w-10 place-items-center rounded-card bg-nseeba-redSoft text-nseeba-red transition hover:bg-nseeba-red hover:text-white"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#" class="grid h-10 w-10 place-items-center rounded-card bg-nseeba-redSoft text-nseeba-red transition hover:bg-nseeba-red hover:text-white"><i class="fa-brands fa-instagram"></i></a>
+        </div>
+      </div>
+      <div>
+        <h4 class="font-black">Navigation</h4>
+        <nav class="mt-4 flex flex-col gap-3 text-sm font-semibold text-nseeba-muted">
+          <a href="#accueil" class="hover:text-nseeba-red">Accueil</a>
+          <a href="#apropos" class="hover:text-nseeba-red">À propos</a>
+          <a href="#actions" class="hover:text-nseeba-red">Actions</a>
+          <a href="#galerie" class="hover:text-nseeba-red">Galerie</a>
+        </nav>
+      </div>
+      <div>
+        <h4 class="font-black">Contact</h4>
+        <div class="mt-4 space-y-3 text-sm font-semibold text-nseeba-muted">
+          <p>Kinshasa, RDC</p>
+          <p>contact@nseeba-inkluzion.org</p>
+          <p>+243 00 000 0000</p>
+        </div>
+      </div>
+    </div>
+    <div class="border-t border-nseeba-line px-4 py-6 text-center text-sm text-nseeba-muted">© 2026 N’SEEBA INKLUZION. Tous droits réservés.</div>
+  </footer>
+
+  <!-- Vendor JS -->
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  <script src="https://unpkg.com/isotope-layout@3/dist/isotope.pkgd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/imagesloaded@5/imagesloaded.pkgd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/glightbox/dist/js/glightbox.min.js"></script>
+
+  <script>
+    // Mobile menu
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+
+    menuBtn?.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+
+    mobileMenu?.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    // Reveal animation
+    const revealEls = document.querySelectorAll('.reveal');
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    revealEls.forEach((el) => revealObserver.observe(el));
+
+    // Counter animation
+    const counters = document.querySelectorAll('.counter');
+    const counterObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+
+        const el = entry.target;
+        const target = Number(el.dataset.target || 0);
+        const duration = 1600;
+        const startTime = performance.now();
+
+        const format = (value) => {
+          if (target >= 10000) return Math.floor(value).toLocaleString('fr-FR');
+          return Math.floor(value).toString();
+        };
+
+        const tick = (now) => {
+          const progress = Math.min((now - startTime) / duration, 1);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          el.textContent = format(target * eased);
+          if (progress < 1) requestAnimationFrame(tick);
+        };
+
+        requestAnimationFrame(tick);
+        counterObserver.unobserve(el);
+      });
+    }, { threshold: 0.35 });
+
+    counters.forEach((counter) => counterObserver.observe(counter));
+
+    // Impact Swiper
+    new Swiper('.impactSwiper', {
+      loop: true,
+      speed: 800,
+      spaceBetween: 16,
+      autoplay: {
+        delay: 3600,
+        disableOnInteraction: false
+      },
+      pagination: {
+        el: '.impact-pagination',
+        clickable: true
+      },
+      navigation: {
+        nextEl: '.impact-next',
+        prevEl: '.impact-prev'
+      }
+    });
+
+    // Isotope gallery
+    const grid = document.querySelector('.gallery-grid');
+    if (grid) {
+      imagesLoaded(grid, () => {
+        const iso = new Isotope(grid, {
+          itemSelector: '.gallery-item',
+          layoutMode: 'fitRows',
+          percentPosition: true
+        });
+
+        document.querySelectorAll('.filter-btn').forEach((button) => {
+          button.addEventListener('click', () => {
+            document.querySelectorAll('.filter-btn').forEach((btn) => btn.classList.remove('active'));
+            button.classList.add('active');
+            iso.arrange({ filter: button.dataset.filter });
+          });
+        });
+      });
+    }
+
+    // Lightbox
+    GLightbox({
+      selector: '.glightbox',
+      touchNavigation: true,
+      loop: true,
+      zoomable: true
+    });
+  </script>
+</body>
+</html>
